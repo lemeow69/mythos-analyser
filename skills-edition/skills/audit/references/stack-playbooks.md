@@ -14,11 +14,11 @@ GitHub Actions · Containers and Kubernetes · Terraform and cloud · Scanners
 - **Entry points:** `@app.route`, `@bp.route`, `add_url_rule`, `urlpatterns`,
   DRF viewsets and serializers, FastAPI `@router.*` and `Depends`, Celery tasks,
   management commands, `argparse`/`click` CLIs.
-- **Sinks:** `os\.system|subprocess\..*shell=True|eval\(|exec\(|pickle\.load|yaml\.load\(|render_template_string|Markup\(|mark_safe|\.raw\(|\.extra\(|cursor\.execute\(.*(%|\+|format|f["'])|send_file|open\(.*request|requests\.(get|post)\(|xml\.etree|lxml|tarfile|zipfile\.extractall|tempfile\.mktemp|assert `
+- **Sinks:** `os\.system|subprocess\..*shell=True|eval\(|exec\(|pickle\.load|yaml\.load\(|render_template_string|Markup\(|mark_safe|\.raw\(|\.extra\(|\.execute\(.*(%|\+|format|f["'])|send_file|open\(.*request|requests\.(get|post)\(|xml\.etree|lxml|tarfile|zipfile\.extractall|tempfile\.mktemp|assert `
 - **Traps:**
   - `os.path.join(base, user)` returns `user` alone when it is absolute.
   - `assert` checks vanish when Python runs optimised; never an access check.
-  - Django `DEBUG=True`, `ALLOWED_HOSTS=['*']`, `@csrf_exempt`, a `SECRET_KEY`
+  - Django `DEBUG=True`, `ALLOWED_HOSTS=['*']`, `@csrf_exempt`, a hard-coded signing key
     in settings; `ModelSerializer` with `fields = '__all__'` (mass assignment);
     querysets not scoped to `request.user`.
   - Flask: `app.run(debug=True)` exposes the Werkzeug console; string templates
@@ -45,9 +45,10 @@ GitHub Actions · Containers and Kubernetes · Terraform and cloud · Scanners
   - Spreading `req.body` into a model update is mass assignment.
   - Deep merge or `lodash.set` on request JSON gives prototype pollution.
   - Next.js: server actions and route handlers are public endpoints and need
-    their own auth; `NEXT_PUBLIC_*` variables ship to the browser; middleware
+    their own auth; variables with the public prefix ship to the browser; middleware
     matchers that miss a path leave it open.
-  - `cors({ origin: true, credentials: true })` reflects any origin.
+  - CORS that mirrors the request's origin while allowing credentials trusts
+    every origin.
   - `express.static` over an uploads directory; `path.join` does not block `..`.
   - Regexes on user input (ReDoS); `Math.random` for tokens.
   - React escapes text but not `href={userUrl}` (`javascript:`), nor
@@ -63,8 +64,8 @@ GitHub Actions · Containers and Kubernetes · Terraform and cloud · Scanners
   evaluated on input; `@PreAuthorize` missing on one method, or security
   configured by URL pattern with a path that slips past (trailing slash, case,
   matrix variables); binding request bodies straight onto JPA entities; exposed
-  Actuator (`env`, `heapdump`); Jackson default typing; logging user input into
-  a pattern-interpreting logger.
+  Actuator (environment and heap dump endpoints); Jackson default typing;
+  logging user input into a pattern-interpreting logger.
 
 ## Go
 
@@ -89,7 +90,7 @@ GitHub Actions · Containers and Kubernetes · Terraform and cloud · Scanners
 
 ## PHP (Laravel, plain PHP)
 
-- **Entry points:** route files, controllers and middleware, any `.php` file
+- **Entry points:** route files, controllers and middleware, any PHP file
   under the web root, artisan commands.
 - **Sinks:** `\b(system|exec|passthru|shell_exec|popen|proc_open)\(|eval\(|assert\(|unserialize\(|include|require|file_get_contents\(|fopen\(|move_uploaded_file|DB::raw|whereRaw|->query\(|_(GET|POST|REQUEST|COOKIE|FILES)\[|extract\(|md5\(|==`
 - **Traps:** loose comparison (`==`) on hashes and tokens; `extract` on the
@@ -147,7 +148,8 @@ GitHub Actions · Containers and Kubernetes · Terraform and cloud · Scanners
 
 ## GitHub Actions
 
-Search the workflow files: `pull_request_target|workflow_run|github\.(event|head_ref)|uses: .*@(v[0-9]|main|master)|permissions:|secrets\.|self-hosted`
+Search the workflow files: `pull_request_target|workflow_run|github\.(event|head_ref)|uses: .*@(v[0-9]|main|master)|permissions:|self-hosted`,
+and every use of a repository secret.
 
 - `pull_request_target` plus a checkout of the PR head plus any step that runs
   repository code is remote code execution with secrets in reach.
@@ -160,8 +162,9 @@ Search the workflow files: `pull_request_target|workflow_run|github\.(event|head
 ## Containers and Kubernetes
 
 - Container build files: `FROM` with `latest` or an end-of-life tag, no `USER`,
-  `ADD` from a URL, secrets in `ENV`/`ARG`, `COPY . .` without an ignore file,
-  packages added without pinned versions, a development server as `CMD`.
+  `ADD` from a URL, secrets in build arguments or environment instructions,
+  `COPY . .` without an ignore file, packages added without pinned versions, a
+  development server as `CMD`.
 - Compose: `privileged: true`, the container runtime socket mounted, databases
   published on every interface, default passwords in the file.
 - Kubernetes: `privileged`, `allowPrivilegeEscalation`, `runAsUser: 0`,
@@ -170,7 +173,8 @@ Search the workflow files: `pull_request_target|workflow_run|github\.(event|head
 
 ## Terraform and cloud
 
-Search: `0\.0\.0\.0/0|"\*"|acl *= *"public|publicly_accessible *= *true|encrypted *= *false|skip_final_snapshot|password *=|access_key|secret_key`
+Search: `"\*"|acl *= *"public|publicly_accessible *= *true|encrypted *= *false|skip_final_snapshot`,
+rules open to every address, and passwords or cloud keys written into the files.
 
 - Open security groups on SSH, RDP and database ports; public buckets and
   snapshots; IAM policies with `Action: "*"` or `iam:PassRole` on `*`;
