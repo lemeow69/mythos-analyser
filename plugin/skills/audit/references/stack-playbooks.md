@@ -124,7 +124,7 @@ GitHub Actions · Docker and Kubernetes · Terraform and cloud · Scanner comman
 
 ## Shell
 
-- **Sinks:** `eval |\$\(.*\$[A-Za-z{]|curl .*\| *(ba)?sh|rm -rf .*\$|chmod 777|sudo |>/tmp/`
+- **Sinks:** `eval |\$\(.*\$[A-Za-z{]|\| *(ba)?sh\b|rm -rf .*\$|chmod 777|sudo |>/tmp/`
 - **Traps:** unquoted variables, `eval` on input, filenames starting with `-`,
   predictable temp files, secrets on command lines (visible in `ps`), missing
   `set -euo pipefail` so failures are ignored.

@@ -17,6 +17,17 @@ What each skill, agent and hook does, the rules they follow, and what the
 plugin runs, stores and sends are in [plugin/README.md](plugin/README.md). That
 file ships with the plugin.
 
+## Editions
+
+- **Full** (`plugin/`): everything described above. Install it from this
+  repository as shown below.
+- **Skills only** (`skills-edition/`): the four security skills and the two
+  agents, with no hooks, no MCP server and no scripts. This is the form that
+  Anthropic's plugin directory accepts from an organization it has not
+  verified. It is built from `plugin/`, and its own README says what it does.
+
+Install one or the other, not both: they share the skill names.
+
 ## Install
 
 ```
@@ -81,6 +92,8 @@ plugin/                           the plugin that gets installed
   scripts/secret-guard.py         the hook
   scripts/session-memory.py       starts the session memory hooks and server
   scripts/session-handover/       the session memory code
+skills-edition/                   the skills-only edition: the four security skills and
+                                  the two agents, no hooks, server or scripts
 ```
 
 This repository holds released versions of the plugin. Its tests and evaluation
