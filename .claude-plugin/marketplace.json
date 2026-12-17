@@ -1,0 +1,14 @@
+{
+  "name": "mythos-analyser-marketplace",
+  "owner": {
+    "name": "lemeow69"
+  },
+  "description": "Marketplace for the mythos-analyser plugin: defensive security, plus session memory and a repo map.",
+  "plugins": [
+    {
+      "name": "mythos-analyser",
+      "source": "./plugin",
+      "description": "Audit code for vulnerabilities, plan defences against unknown attacks, check exposure to new advisories, and fix findings. Also carries session memory between chats and a repo map."
+    }
+  ]
+}

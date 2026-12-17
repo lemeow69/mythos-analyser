@@ -1,0 +1,11 @@
+{
+  "name": "mythos-analyser",
+  "version": "1.1.1",
+  "description": "Defensive security for any codebase: audit for vulnerabilities and weaknesses, plan defences against unknown (zero-day) attacks, check exposure to new advisories, and fix findings with regression tests. Also bundles session memory with handover between chats and a repo map.",
+  "author": {
+    "name": "lemeow69"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/lemeow69/mythos-analyser",
+  "keywords": ["security", "audit", "vulnerabilities", "hardening", "zero-day", "secrets", "session-memory", "handover", "repo-map"]
+}
