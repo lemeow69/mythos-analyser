@@ -17,8 +17,7 @@ This is an independent project, not an Anthropic product.
 
 ## Install
 
-Add it from the plugin directory in Claude, or run this in Claude Code
-(2.1.275 or later):
+Run this in Claude Code (2.1.275 or later):
 
 ```
 /plugin install mythos-analyser --marketplace lemeow69/mythos-analyser

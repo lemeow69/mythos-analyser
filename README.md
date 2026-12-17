@@ -15,7 +15,7 @@ code. They are independent of the security parts.
 
 What each skill, agent and hook does, the rules they follow, and what the
 plugin runs, stores and sends are in [plugin/README.md](plugin/README.md). That
-file ships with the plugin and is what the plugin directory lists.
+file ships with the plugin.
 
 ## Install
 
