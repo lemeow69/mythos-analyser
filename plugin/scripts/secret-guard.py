@@ -8,8 +8,8 @@ Claude sees next to the tool result.
 It never blocks, never prints a credential's value, makes no network calls, and
 exits 0 on any error so that it cannot interfere with editing.
 
-Turn it off with the environment variable MYTHOS_GUARD=off.
-Silence one line with a comment containing "mythos-guard: allow".
+Turn it off with the environment variable ULTRONALYSER_GUARD=off.
+Silence one line with a comment containing "ultronalyser-guard: allow".
 """
 import json
 import os
@@ -18,7 +18,7 @@ import sys
 
 MAX_BYTES = 1000000
 MAX_HITS = 5
-ALLOW_MARKER = "mythos-guard: allow"
+ALLOW_MARKER = "ultronalyser-guard: allow"
 
 # High-precision patterns only: a noisy guard gets switched off.
 PATTERNS = [
@@ -92,7 +92,7 @@ def scan_file(path):
 
 
 def main():
-    if os.environ.get("MYTHOS_GUARD", "").lower() in ("off", "0", "false", "no"):
+    if os.environ.get("ULTRONALYSER_GUARD", "").lower() in ("off", "0", "false", "no"):
         return
     event = json.load(sys.stdin)
     path = (event.get("tool_input") or {}).get("file_path")
@@ -108,7 +108,7 @@ def main():
         for number, label, masked in found
     )
     message = (
-        "mythos-analyser secret guard: %s now appears to contain hardcoded credentials "
+        "ultronalyser secret guard: %s now appears to contain hardcoded credentials "
         "(%s). The write has already happened. Replace each one with an environment "
         "variable or secret-manager reference, and tell the user that any real "
         "credential that reached disk or a commit must be rotated. Do not repeat the "

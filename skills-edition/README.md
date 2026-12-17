@@ -1,4 +1,4 @@
-# mythos-analyser
+# ultronalyser
 
 A Claude Code plugin for defensive security work on any codebase: find the
 vulnerabilities and weaknesses that can be found, plan defences for the ones
@@ -15,10 +15,10 @@ This is an independent project, not an Anthropic product.
 
 | Piece | Invoke | What it does |
 |-------|--------|--------------|
-| `audit` skill | `/mythos-analyser:audit [path] [quick\|standard\|deep]` | Maps the attack surface, hunts in four passes, proves or drops each candidate with a traced path, rates it, and writes `SECURITY_AUDIT.md` with a fix and a guard per finding |
-| `harden` skill | `/mythos-analyser:harden [path]` | Assumes an undiscovered flaw in each component, traces what an attacker reaches next, checks twelve defence layers, and writes a ranked plan in `SECURITY_HARDENING.md` |
-| `advisory-check` skill | `/mythos-analyser:advisory-check [id, URL or text] [path]` | For a newly disclosed vulnerability: is the component present, is the vulnerable path reachable, what to do now, how to patch, where to look for past exploitation |
-| `fix` skill | `/mythos-analyser:fix [finding ids] [path]` | Closes findings one at a time: failing test first, smallest root-cause change, sibling search, a guard against the class, re-traced path |
+| `audit` skill | `/ultronalyser:audit [path] [quick\|standard\|deep]` | Maps the attack surface, hunts in four passes, proves or drops each candidate with a traced path, rates it, and writes `SECURITY_AUDIT.md` with a fix and a guard per finding |
+| `harden` skill | `/ultronalyser:harden [path]` | Assumes an undiscovered flaw in each component, traces what an attacker reaches next, checks twelve defence layers, and writes a ranked plan in `SECURITY_HARDENING.md` |
+| `advisory-check` skill | `/ultronalyser:advisory-check [id, URL or text] [path]` | For a newly disclosed vulnerability: is the component present, is the vulnerable path reachable, what to do now, how to patch, where to look for past exploitation |
+| `fix` skill | `/ultronalyser:fix [finding ids] [path]` | Closes findings one at a time: failing test first, smallest root-cause change, sibling search, a guard against the class, re-traced path |
 | `finding-verifier` agent | used by `audit` at deep depth | Read-only. Tries to refute a single finding from the code |
 | `vuln-hunter` agent | used by `audit` on large repositories | Read-only. Hunts one component in parallel with others |
 

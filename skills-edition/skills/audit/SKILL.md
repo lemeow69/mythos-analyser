@@ -155,7 +155,7 @@ Then label it Confirmed, Likely or Possible (definitions in
 cleared" with the reason, so the next reviewer does not redo the work.
 
 At deep depth, hand each High or Critical finding to the
-`mythos-analyser:finding-verifier` agent (read-only) with the repository path,
+`ultronalyser:finding-verifier` agent (read-only) with the repository path,
 the claim, its location and the traced path, and ask it to refute the claim
 from the code. A finding it refutes is dropped or downgraded; say which.
 
@@ -206,7 +206,7 @@ and the `harden` skill to plan defences for the flaws no audit finds.
 
 Depth on the risky parts beats a shallow pass over everything. Under about 50
 source files, read what matters yourself. Above that, partition by component or
-trust boundary and send parallel `mythos-analyser:vuln-hunter` agents
+trust boundary and send parallel `ultronalyser:vuln-hunter` agents
 (read-only), each with: its paths, the relevant rows of the attack-surface
 table and the attacker model. Their results are leads; verify the serious ones
 yourself. Search to locate and read excerpts instead of whole files, and state

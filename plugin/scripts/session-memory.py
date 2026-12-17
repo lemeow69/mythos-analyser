@@ -7,7 +7,7 @@
 The code it starts lives in scripts/session-handover/, copied from the session-handover
 repository (see SOURCE there). This file is the plugin's own and decides whether to start it:
 
-- MYTHOS_MEMORY=off turns the session memory off: hooks do nothing, the server offers no tools.
+- ULTRONALYSER_MEMORY=off turns the session memory off: hooks do nothing, the server offers no tools.
 - A machine that also has the standalone session-handover install keeps using that one. Its
   hooks are in ~/.claude/settings.json and its server in ~/.claude.json; running both would
   print the start-of-chat brief twice and list every mem_* tool twice.
@@ -26,7 +26,7 @@ STANDALONE_HOOK = re.compile(r"hooks/(?:%s)\.py" % "|".join(HOOKS))
 
 
 def switched_off():
-    return os.environ.get("MYTHOS_MEMORY", "").strip().lower() == "off"
+    return os.environ.get("ULTRONALYSER_MEMORY", "").strip().lower() == "off"
 
 
 def _json(path):

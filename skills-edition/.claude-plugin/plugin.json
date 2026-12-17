@@ -1,6 +1,6 @@
 {
-  "name": "mythos-analyser",
-  "version": "1.2.0",
+  "name": "ultronalyser",
+  "version": "2.0.0",
   "description": "Defensive security for any codebase: audit for vulnerabilities and weaknesses, plan defences against unknown (zero-day) attacks, check exposure to new advisories, and fix findings with regression tests. Skills and agents only.",
   "author": {
     "name": "lemeow69"

@@ -1,4 +1,4 @@
-# mythos-analyser
+# ultronalyser
 
 A Claude Code plugin for defensive security work on any codebase: find the
 vulnerabilities and weaknesses that can be found, plan defences for the ones
@@ -30,9 +30,16 @@ Install one or the other, not both: they share the skill names.
 
 ## Install
 
+Before version 2.0.0 the plugin was called `mythos-analyser`. The repository
+keeps that name; the plugin, its marketplace and its commands are now
+`ultronalyser`. The switches and the allow marker were renamed with it:
+`ULTRONALYSER_GUARD`, `ULTRONALYSER_MEMORY` and `ultronalyser-guard: allow`.
+If you installed the earlier name, uninstall it and install again with the
+lines below.
+
 ```
 /plugin marketplace add lemeow69/mythos-analyser
-/plugin install mythos-analyser@mythos-analyser-marketplace
+/plugin install ultronalyser@ultronalyser-marketplace
 ```
 
 From a shell:
@@ -42,7 +49,7 @@ claude plugin marketplace add lemeow69/mythos-analyser
 ```
 
 ```bash
-claude plugin install mythos-analyser@mythos-analyser-marketplace
+claude plugin install ultronalyser@ultronalyser-marketplace
 ```
 
 To try a local checkout without installing:
@@ -61,12 +68,12 @@ been tested from this repository:
 ```json
 {
   "extraKnownMarketplaces": {
-    "mythos-analyser-marketplace": {
+    "ultronalyser-marketplace": {
       "source": { "source": "github", "repo": "lemeow69/mythos-analyser" }
     }
   },
   "enabledPlugins": {
-    "mythos-analyser@mythos-analyser-marketplace": true
+    "ultronalyser@ultronalyser-marketplace": true
   }
 }
 ```

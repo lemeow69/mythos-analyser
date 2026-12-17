@@ -1,12 +1,12 @@
 {
-  "name": "mythos-analyser-marketplace",
+  "name": "ultronalyser-marketplace",
   "owner": {
     "name": "lemeow69"
   },
-  "description": "Marketplace for the mythos-analyser plugin: defensive security, plus session memory and a repo map.",
+  "description": "Marketplace for the ultronalyser plugin: defensive security, plus session memory and a repo map.",
   "plugins": [
     {
-      "name": "mythos-analyser",
+      "name": "ultronalyser",
       "source": "./plugin",
       "description": "Audit code for vulnerabilities, plan defences against unknown attacks, check exposure to new advisories, and fix findings. Also carries session memory between chats and a repo map."
     }

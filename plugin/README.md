@@ -1,4 +1,4 @@
-# mythos-analyser
+# ultronalyser
 
 A Claude Code plugin for defensive security work on any codebase: find the
 vulnerabilities and weaknesses that can be found, plan defences for the ones
@@ -20,7 +20,7 @@ This is an independent project, not an Anthropic product.
 Run this in Claude Code (2.1.275 or later):
 
 ```
-/plugin install mythos-analyser --marketplace lemeow69/mythos-analyser
+/plugin install ultronalyser --marketplace lemeow69/mythos-analyser
 ```
 
 The hooks and session memory need `python3` (3.9 or later) on the PATH. The
@@ -30,15 +30,15 @@ security skills and agents work without it.
 
 | Piece | Invoke | What it does |
 |-------|--------|--------------|
-| `audit` skill | `/mythos-analyser:audit [path] [quick\|standard\|deep]` | Maps the attack surface, hunts in four passes, proves or drops each candidate with a traced path, rates it, and writes `SECURITY_AUDIT.md` with a fix and a guard per finding |
-| `harden` skill | `/mythos-analyser:harden [path]` | Assumes an undiscovered flaw in each component, traces what an attacker reaches next, checks twelve defence layers, and writes a ranked plan in `SECURITY_HARDENING.md` |
-| `advisory-check` skill | `/mythos-analyser:advisory-check [id, URL or text] [path]` | For a newly disclosed vulnerability: is the component present, is the vulnerable path reachable, what to do now, how to patch, where to look for past exploitation |
-| `fix` skill | `/mythos-analyser:fix [finding ids] [path]` | Closes findings one at a time: failing test first, smallest root-cause change, sibling search, a guard against the class, re-traced path |
+| `audit` skill | `/ultronalyser:audit [path] [quick\|standard\|deep]` | Maps the attack surface, hunts in four passes, proves or drops each candidate with a traced path, rates it, and writes `SECURITY_AUDIT.md` with a fix and a guard per finding |
+| `harden` skill | `/ultronalyser:harden [path]` | Assumes an undiscovered flaw in each component, traces what an attacker reaches next, checks twelve defence layers, and writes a ranked plan in `SECURITY_HARDENING.md` |
+| `advisory-check` skill | `/ultronalyser:advisory-check [id, URL or text] [path]` | For a newly disclosed vulnerability: is the component present, is the vulnerable path reachable, what to do now, how to patch, where to look for past exploitation |
+| `fix` skill | `/ultronalyser:fix [finding ids] [path]` | Closes findings one at a time: failing test first, smallest root-cause change, sibling search, a guard against the class, re-traced path |
 | `finding-verifier` agent | used by `audit` at deep depth | Read-only. Tries to refute a single finding from the code |
 | `vuln-hunter` agent | used by `audit` on large repositories | Read-only. Hunts one component in parallel with others |
 | Secret guard hook | automatic after every file write | Tells Claude when a file it just wrote contains a hardcoded credential. Never blocks, never prints the value |
-| `session-handover` skill | `/mythos-analyser:session-handover` at the end of a session, "where were we?" at the start of the next | Records the goal, next step, tasks, decisions with reasons, gotchas, dead ends and open questions as linked notes, and resumes from them without re-reading the old chat |
-| `map-repo` skill | `/mythos-analyser:map-repo [--update]` | Studies the repository once and writes a short note per module plus a one-screen overview. Later chats read the map instead of exploring the code |
+| `session-handover` skill | `/ultronalyser:session-handover` at the end of a session, "where were we?" at the start of the next | Records the goal, next step, tasks, decisions with reasons, gotchas, dead ends and open questions as linked notes, and resumes from them without re-reading the old chat |
+| `map-repo` skill | `/ultronalyser:map-repo [--update]` | Studies the repository once and writes a short note per module plus a one-screen overview. Later chats read the map instead of exploring the code |
 | Session memory hooks | automatic at session start, before compaction, at session end and after a `git pull` | Print a brief of at most 1.5k tokens, archive the transcript with secrets redacted, and list repo-map notes that have gone stale |
 | `memgraph` MCP server | tools named `mem_*` | Search, trace and record session memory and the repo map. `mem_doctor` reports the health of the store |
 
@@ -64,8 +64,8 @@ memory keeps a local store of its own, described under Session memory.
 ## Secret guard
 
 The hook needs `python3` on the PATH and does nothing without it. Switch it off
-with the environment variable `MYTHOS_GUARD=off`. Silence one line with a
-comment containing `mythos-guard: allow`. It skips `.env` and `.env.*` files
+with the environment variable `ULTRONALYSER_GUARD=off`. Silence one line with a
+comment containing `ultronalyser-guard: allow`. It skips `.env` and `.env.*` files
 (except `.example`, `.sample`, `.template` and `.dist`), since local env files
 are where secrets belong.
 
@@ -79,7 +79,7 @@ on the PATH and do nothing without it.
   database per project under `~/.claude/memgraph/`. Nothing leaves the machine
   and nothing is written into your repository. Team notes go to
   `<repo>/.claude/memory/` only when you ask Claude to promote one.
-- **Switch it off** with the environment variable `MYTHOS_MEMORY=off`: the
+- **Switch it off** with the environment variable `ULTRONALYSER_MEMORY=off`: the
   hooks do nothing and the server offers no tools.
 - **Already using the standalone session-handover install?** The plugin
   notices its hooks in `~/.claude/settings.json` and its server in

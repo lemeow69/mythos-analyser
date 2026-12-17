@@ -1,5 +1,5 @@
 {
-  "description": "Secret guard: tells Claude when a file it just wrote contains a hardcoded credential. Never blocks. Turn off with MYTHOS_GUARD=off. Session memory: prints a short brief at session start, archives the transcript before compaction and at session end, and lists stale repo-map notes after a git pull. Turn off with MYTHOS_MEMORY=off.",
+  "description": "Secret guard: tells Claude when a file it just wrote contains a hardcoded credential. Never blocks. Turn off with ULTRONALYSER_GUARD=off. Session memory: prints a short brief at session start, archives the transcript before compaction and at session end, and lists stale repo-map notes after a git pull. Turn off with ULTRONALYSER_MEMORY=off.",
   "hooks": {
     "PostToolUse": [
       {
