@@ -1,6 +1,6 @@
 {
   "name": "ultronalyser",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Defensive security for any codebase: audit for vulnerabilities and weaknesses, plan defences against unknown (zero-day) attacks, check exposure to new advisories, and fix findings with regression tests. Also bundles session memory with handover between chats and a repo map.",
   "author": {
     "name": "lemeow69"

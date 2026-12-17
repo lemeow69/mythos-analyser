@@ -140,7 +140,7 @@ found" if none.>
 ## Worked finding
 
 ```markdown
-### F-02 Any customer can download any other customer's invoice
+### F-02 Any customer can fetch any other customer's invoice
 
 | | |
 |---|---|

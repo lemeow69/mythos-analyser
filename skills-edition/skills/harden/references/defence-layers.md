@@ -16,8 +16,8 @@ protection and recovery · 10 Supply chain and patch agility · 11 Detection ·
 
 - **Evidence:** debug routes, admin consoles, sample apps and docs endpoints in
   the production entry point; unused dependencies, parsers and file formats;
-  features behind no flag; management ports published in Dockerfiles, compose
-  files and manifests; verbose metadata (introspection, actuator, server
+  features behind no flag; management ports published in container build files,
+  compose files and manifests; verbose metadata (introspection, actuator, server
   banners).
 - **Good:** production build excludes dev tooling; unused endpoints and
   dependencies deleted; risky features off by default behind flags; only the
@@ -75,7 +75,7 @@ code. An exploit that cannot call out cannot fetch a payload, exfiltrate data,
 reach the metadata service or pivot.
 
 - **Evidence:** egress rules in Kubernetes NetworkPolicy, security groups,
-  firewall or proxy config; databases and caches bound to `0.0.0.0` or
+  firewall or proxy config; databases and caches bound to every interface or
   published ports; instance metadata v1; flat networks where every service can
   reach every other; outbound calls to user-supplied URLs.
 - **Good:** default-deny egress with an allowlist of destinations; data stores
@@ -87,9 +87,9 @@ reach the metadata service or pivot.
 
 **Buys:** turns many memory-corruption bugs from code execution into a crash.
 
-- **Evidence:** compiler and linker flags in build files (`-fstack-protector-strong`,
-  `-D_FORTIFY_SOURCE=3`, `-fPIE -pie`, `-Wl,-z,relro,-z,now`, CFI,
-  `-fsanitize` in test builds); fuzz targets and sanitizer jobs in CI; `unsafe`
+- **Evidence:** compiler and linker hardening in build files (stack protectors,
+  fortified source, position-independent executables, full RELRO with immediate
+  binding, CFI, sanitizers in test builds); fuzz targets and sanitizer jobs in CI; `unsafe`
   blocks and FFI boundaries; native extensions in otherwise memory-safe apps;
   panics or aborts on overflow.
 - **Good:** hardening flags on every release build; every parser of untrusted
@@ -142,12 +142,12 @@ what a poisoned dependency can do.
 
 - **Evidence:** lockfiles with hashes; automated update tooling (Dependabot,
   Renovate); the age of current pins; base images pinned by digest and rebuilt
-  regularly; actions pinned by commit; install scripts allowed; a software bill
+  regularly; actions pinned by commit; package setup scripts allowed; a software bill
   of materials; build provenance or signing; number of direct dependencies for
   what the app does; tests that would catch a breaking upgrade.
 - **Good:** a dependency fix can ship the same day: locked and hashed
   dependencies, update pull requests merged weekly, CI that proves an upgrade
-  safe, scheduled image rebuilds, SBOM published per build, install scripts
+  safe, scheduled image rebuilds, SBOM published per build, package setup scripts
   disabled where the ecosystem allows.
 
 ## 11. Detection

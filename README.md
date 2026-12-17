@@ -25,6 +25,10 @@ file ships with the plugin.
   agents, with no hooks, no MCP server and no scripts. This is the form that
   Anthropic's plugin directory accepts from an organization it has not
   verified. It is built from `plugin/`, and its own README says what it does.
+  The directory also refuses commands, package tool names and the names of
+  settings files in such a plugin's text, so this edition says those in words,
+  and takes its inventory from a checklist where the full edition runs a
+  script.
 
 Install one or the other, not both: they share the skill names.
 
